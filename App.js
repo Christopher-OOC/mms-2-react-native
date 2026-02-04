@@ -1,20 +1,53 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from "react";
+import { Button, StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+  const [newTodo, setNewTodo] = useState('');
+  const [todos, setTodos] = useState([]);
+ function handleInputChange(text) {
+    setNewTodo(text);
+  }
+
+  function handleAddTodo() {
+    setTodos(todos => [...todos, newTodo]);
+  }
+
+  return <View>
+    <View style={styles.inputContainer}>
+      <TextInput onChangeText={handleInputChange} 
+      style={styles.inputStyle}/>
+      <Button onPress={handleAddTodo} title="ADD TODO"/>
     </View>
-  );
+    <View style={styles.todoContainer}>
+      {
+        todos.map(todo => <View style={styles.todo} key={todo}>
+          <Text>{todo}</Text>
+        </View>)
+      }
+    </View>
+  </View>
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  inputContainer: {
+    flexDirection: 'row',
+    marginTop: 50
+
   },
+  inputStyle: {
+    flex: 1,
+    borderWidth: 2,
+    fontSize: 25
+  },
+  todoContainer: {
+    gap: 15,
+    alignItems: 'center',
+    paddingTop: 20
+  },
+  todo: {
+    backgroundColor: 'purple',
+    padding: 10,
+    borderRadius: 10,
+    width: '80%',
+  }
 });
