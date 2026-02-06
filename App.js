@@ -7,13 +7,13 @@ export default function App() {
   const [todos, setTodos] = useState([]);
 
  function handleInputChange(text) {
-    setNewTodo(text);
+    setNewTodo({todo: text, id: Math.random().toString()});
   }
 
   function handleAddTodo() {
     setTodos(todos => [
       ...todos, 
-      {todo: newTodo, id: Math.random().toString()}
+      newTodo
     ]);
   }
 
@@ -29,7 +29,7 @@ export default function App() {
     </View>
     <ScrollView>
       <View style={styles.todoContainer}>
-          {todos.map(todo => <Todo onDelete={handleDeleteTodo} key={todo} todo={todo} /> )}
+          {todos.map(todo => <Todo onDelete={handleDeleteTodo} key={todo.id} todo={todo} /> )}
       </View>
     </ScrollView>
   </View>

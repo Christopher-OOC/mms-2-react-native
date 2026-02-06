@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-export default function Todo({todo}) {
+export default function Todo({todo, onDelete}) {
     return (
-        <Pressable onPress={} style={styles.todo} key={todo}>
+        <Pressable onPress={() => onDelete(todo.id)} style={styles.todo}>
             <View>
-                <Text>{todo}</Text>
+                <Text>{todo.todo}</Text>
             </View>
         </Pressable>
     );
