@@ -10,7 +10,6 @@ export default function Todo({todo, onDelete}) {
     );
 }
 
-
 const styles = StyleSheet.create({
     todo: {
         backgroundColor: 'purple',
